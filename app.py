@@ -63,3 +63,22 @@ def debug():
 # -------------------------
 if __name__ == "__main__":
     app.run(debug=True)
+# -------------------------
+# TÜM OTOBÜSLERİ TEK SEFERDE ÇEKME (Mobil Uygulama İçin)
+# -------------------------
+@app.route("/buses")
+def get_all_buses():
+    result = []
+    now = time.time()
+    for bus_id in [1, 2, 3]:
+        if bus_id not in last_update or (now - last_update[bus_id] > 10):
+            count = 0
+        else:
+            count = bus_data.get(bus_id, 0)
+        result.append({
+            "id": bus_id,
+            "name": f"Otobüs {bus_id}",
+            "passengers": count,
+            "maxCapacity": 70
+        })
+    return jsonify(result)
