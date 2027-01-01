@@ -94,7 +94,7 @@ def get_all_buses():
     result = []
     now = time.time()
 
-    for bus_id in [1, 2, 3]:
+    for bus_id in [42,43]:
 
         if bus_id not in last_update or (
             now - last_update[bus_id] > 10
